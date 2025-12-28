@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'Recipe Model/RecipeListScreen.dart';
 import 'RecipeListScreen.dart';
 
 void main() {
@@ -10,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: RecipeListScreen(),
+      home: bmi(),
     );
   }
 }
@@ -21,11 +22,17 @@ class CounterPage extends StatefulWidget {
 }
 
 class _CounterPageState extends State<CounterPage> {
-  int count = 0; // state variable
+  int count = 0;
+  int neg = 0;// state variable
 
   void increaseCount() {
     setState(() {
       count++;
+    });
+  }
+  void negetiveCount(){
+    setState(() {
+      count--;
     });
   }
 
@@ -46,9 +53,18 @@ class _CounterPageState extends State<CounterPage> {
               onPressed: increaseCount,
               child: Text("+"),
             ),
+            SizedBox(height: 40),
+            ElevatedButton(
+                onPressed: negetiveCount,
+                child: Text("-"))
           ],
         ),
       ),
     );
   }
+}
+
+class bmi extends StatefulWidget{
+  @override
+  State<bmi> createState() => _bmiState();
 }
