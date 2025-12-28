@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
 
+
 void main() {
   runApp(const MyApp());
 }
@@ -10,12 +11,77 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AddRecipePage(),
+      theme: AppTheme.lightTheme,
+      home: const AddRecipePage(),
     );
   }
 }
+class AppTheme {
+  static ThemeData lightTheme = ThemeData(
+    useMaterial3: true,
+
+    // Primary color scheme
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Colors.deepOrange,
+    ),
+
+    // Font
+    fontFamily: 'Poppins',
+
+    // AppBar theme
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.deepOrange,
+      foregroundColor: Colors.white,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+
+    // Elevated button theme
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.deepOrange,
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 14),
+      ),
+    ),
+
+    // Input fields theme
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Colors.deepOrange),
+      ),
+    ),
+
+    cardTheme: CardThemeData(
+      elevation: 4,
+      margin: const EdgeInsets.all(8),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+    ),
+
+
+
+    // Text theme
+    textTheme: const TextTheme(
+      titleLarge: TextStyle(fontWeight: FontWeight.bold),
+      bodyMedium: TextStyle(fontSize: 16),
+    ),
+  );
+}
+//////////////////////////////////////////////////////////////////
 
 class Calculator extends StatefulWidget {
   const Calculator({super.key});
